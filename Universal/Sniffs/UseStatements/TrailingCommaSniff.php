@@ -26,6 +26,7 @@ use PHPCSUtils\BackCompat\Helper;
  * a missing comma will not be flagged.
  *
  * @link https://github.com/php-fig/per-coding-style/blob/2.0.0/spec.md#26-trailing-commas
+ * @link https://wiki.php.net/rfc/list-syntax-trailing-commas
  *
  * @since 1.6.0
  */
@@ -146,6 +147,8 @@ final class TrailingCommaSniff implements Sniff
         // When the group use statement is not closed, the tokenizer will retokenize the next close curly
         // anywhere in the file to T_CLOSE_USE_GROUP, so stop at the first of a selection of tokens
         // which cannot be part of a group use statement.
+        // This check can be reevaluated once the minimum supported PHPCS version contains
+        // the fix for https://github.com/PHPCSStandards/PHP_CodeSniffer/issues/1597.
         $groupCloser = $phpcsFile->findNext(
             [
                 \T_CLOSE_USE_GROUP,
@@ -207,8 +210,8 @@ final class TrailingCommaSniff implements Sniff
                     return;
                 }
 
-                $error     = 'There should be a comma after the last import in a %s group use statement.';
-                $errorCode = 'Missing' . $errorCodeSuffix;
+                $error     = 'The last import in a %s group use statement must be followed by a comma.';
+                $errorCode = 'Required' . $errorCodeSuffix;
                 $data      = [$phrase];
                 $fix       = $phpcsFile->addFixableError($error, $lastNonEmpty, $errorCode, $data);
                 if ($fix === true) {
@@ -223,7 +226,7 @@ final class TrailingCommaSniff implements Sniff
                 }
 
                 $error     = 'A comma after the last import in a %s group use statement is not allowed.';
-                $errorCode = 'Found' . $errorCodeSuffix;
+                $errorCode = 'Forbidden' . $errorCodeSuffix;
                 $data      = [$phrase];
                 $fix       = $phpcsFile->addFixableError($error, $lastNonEmpty, $errorCode, $data);
                 if ($fix === true) {
