@@ -76,6 +76,11 @@ use Vendor\MultiForbid\{
     FoundB,
 };
 
+use Vendor\MultiForbidWithStraySpaces\{
+    FoundA,
+    FoundB     ,
+};
+
 use Vendor\MultiForbid\{
     FoundC,
     FoundD

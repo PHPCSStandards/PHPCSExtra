@@ -69,12 +69,13 @@ final class TrailingCommaUnitTest extends AbstractSniffTestCase
                     46  => 1,
                     55  => 1,
                     76  => 1,
-                    82  => 1,
-                    88  => 1,
-                    94  => 1,
-                    101 => 1,
-                    113 => 1,
-                    124 => 1,
+                    81  => 1,
+                    87  => 1,
+                    93  => 1,
+                    99  => 1,
+                    106 => 1,
+                    118 => 1,
+                    129 => 1,
                 ];
 
             case 'TrailingCommaUnitTest.2.inc':
@@ -82,11 +83,12 @@ final class TrailingCommaUnitTest extends AbstractSniffTestCase
                     30  => 1,
                     31  => 1,
                     76  => 1,
-                    82  => 1,
-                    88  => 1,
-                    94  => 1,
-                    101 => 1,
-                    124 => 1,
+                    81  => 1,
+                    87  => 1,
+                    93  => 1,
+                    99  => 1,
+                    106 => 1,
+                    129 => 1,
                 ];
 
             default:

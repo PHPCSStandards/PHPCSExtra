@@ -28,7 +28,7 @@ use const Vendor\Valid\{
  */
 use const
     Vendor\Found\{FOUND_A, FOUND_B};
-use function Vendor\Found\{foundFuncA, foundFuncB  /* phpcs:ignore Standard.Category.Sniff */ };
+use function Vendor\Found\{foundFuncA, foundFuncB /* phpcs:ignore Standard.Category.Sniff */ };
 
 use Vendor\Missing\{
     MissingA,
@@ -72,6 +72,11 @@ use Vendor\MultiForbid\{
 };
 
 use Vendor\MultiForbid\{
+    FoundA,
+    FoundB
+};
+
+use Vendor\MultiForbidWithStraySpaces\{
     FoundA,
     FoundB
 };
