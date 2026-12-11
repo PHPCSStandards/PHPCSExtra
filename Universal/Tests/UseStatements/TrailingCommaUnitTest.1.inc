@@ -1,6 +1,13 @@
 <?php
 
 /*
+ * This test file is run without php_version set.
+ *
+ * The tests in the TrailingCommaUnitTest.1.inc, TrailingCommaUnitTest.2.inc and TrailingCommaUnitTest.3.inc
+ * files should be kept the same. Only the php_version setting, this comment and the expected results differ.
+ */
+
+/*
  * Valid (using the default property values).
  */
 use Vendor\Valid\{ValidA, ValidB};

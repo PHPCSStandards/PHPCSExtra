@@ -59,32 +59,34 @@ final class TrailingCommaUnitTest extends AbstractSniffTestCase
     {
         switch ($testFile) {
             case 'TrailingCommaUnitTest.1.inc':
+            case 'TrailingCommaUnitTest.3.inc':
                 return [
-                    23  => 1,
-                    24  => 1,
-                    29  => 1,
-                    33  => 1,
-                    35  => 1,
-                    39  => 1,
-                    48  => 1,
-                    69  => 1,
-                    75  => 1,
-                    81  => 1,
-                    87  => 1,
+                    30  => 1,
+                    31  => 1,
+                    36  => 1,
+                    40  => 1,
+                    42  => 1,
+                    46  => 1,
+                    55  => 1,
+                    76  => 1,
+                    82  => 1,
+                    88  => 1,
                     94  => 1,
-                    106 => 1,
-                    117 => 1,
+                    101 => 1,
+                    113 => 1,
+                    124 => 1,
                 ];
 
             case 'TrailingCommaUnitTest.2.inc':
                 return [
-                    14 => 1,
-                    22 => 1,
-                ];
-
-            case 'TrailingCommaUnitTest.3.inc':
-                return [
-                    11 => 1,
+                    30  => 1,
+                    31  => 1,
+                    76  => 1,
+                    82  => 1,
+                    88  => 1,
+                    94  => 1,
+                    101 => 1,
+                    124 => 1,
                 ];
 
             default:
