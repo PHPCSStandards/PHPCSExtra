@@ -90,6 +90,17 @@ final class TrailingCommaSniff implements Sniff
     ];
 
     /**
+     * Tokens which can be part of the imports in a group use statement.
+     *
+     * Set from within the register() method.
+     *
+     * @since 1.6.0
+     *
+     * @var array<int|string, int|string>
+     */
+    private $validGroupTokens;
+
+    /**
      * PHP version as configured or 0 if unknown.
      *
      * @since 1.6.0
@@ -107,6 +118,15 @@ final class TrailingCommaSniff implements Sniff
      */
     public function register()
     {
+        $this->validGroupTokens  = Tokens::$emptyTokens;
+        $this->validGroupTokens += [
+            \T_STRING         => \T_STRING,
+            \T_NAME_QUALIFIED => \T_NAME_QUALIFIED,
+            \T_NS_SEPARATOR   => \T_NS_SEPARATOR,
+            \T_AS             => \T_AS,
+            \T_COMMA          => \T_COMMA,
+        ];
+
         return [\T_OPEN_USE_GROUP];
     }
 
@@ -145,22 +165,14 @@ final class TrailingCommaSniff implements Sniff
         $groupOpener = $stackPtr;
 
         // When the group use statement is not closed, the tokenizer will retokenize the next close curly
-        // anywhere in the file to T_CLOSE_USE_GROUP, so stop at the first of a selection of tokens
-        // which cannot be part of a group use statement.
-        // This check can be reevaluated once the minimum supported PHPCS version contains
-        // the fix for https://github.com/PHPCSStandards/PHP_CodeSniffer/issues/1597.
-        $groupCloser = $phpcsFile->findNext(
-            [
-                \T_CLOSE_USE_GROUP,
-                \T_SEMICOLON,
-                \T_CLOSE_TAG,
-                \T_OPEN_USE_GROUP,
-                \T_OPEN_CURLY_BRACKET,
-            ],
-            ($groupOpener + 1)
-        );
+        // anywhere in the file to T_CLOSE_USE_GROUP, so stop at the first token which cannot be part
+        // of the imports in a group use statement.
+        // This check can be reevaluated once the minimum supported PHPCS version contains the fixes for
+        // https://github.com/PHPCSStandards/PHP_CodeSniffer/issues/1597 and
+        // https://github.com/PHPCSStandards/PHP_CodeSniffer/issues/1541.
+        $groupCloser = $phpcsFile->findNext($this->validGroupTokens, ($groupOpener + 1), null, true);
         if ($groupCloser === false || $tokens[$groupCloser]['code'] !== \T_CLOSE_USE_GROUP) {
-            // Bow out: group use statement not closed (live coding or parse error).
+            // Bow out: group use statement not closed or containing an invalid token (live coding or parse error).
             return;
         }
 
