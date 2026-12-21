@@ -28,7 +28,7 @@ use const Vendor\Valid\{
  */
 use const
     Vendor\Found\{FOUND_A, FOUND_B};
-use function Vendor\Found\{foundFuncA, foundFuncB /* phpcs:ignore Standard.Category.Sniff */ };
+use function Vendor\Found\{foundFuncA, foundFuncB  /* phpcs:ignore Standard.Category.Sniff */ };
 
 use Vendor\Missing\{
     MissingA,
@@ -76,9 +76,10 @@ use Vendor\MultiForbid\{
     FoundB
 };
 
+// The sniff only removes the comma. Whitespace before it is left to whitespace sniffs to avoid fixer conflicts.
 use Vendor\MultiForbidWithStraySpaces\{
     FoundA,
-    FoundB
+    FoundB     
 };
 
 use Vendor\MultiForbid\{

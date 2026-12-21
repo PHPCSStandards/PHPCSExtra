@@ -76,6 +76,7 @@ use Vendor\MultiForbid\{
     FoundB,
 };
 
+// The sniff only removes the comma. Whitespace before it is left to whitespace sniffs to avoid fixer conflicts.
 use Vendor\MultiForbidWithStraySpaces\{
     FoundA,
     FoundB     ,

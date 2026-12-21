@@ -247,6 +247,7 @@ final class TrailingCommaSniff implements Sniff
                     $start = $lastNonEmpty;
                     $end   = $lastNonEmpty;
 
+                    // Make sure we're not leaving a superfluous blank line behind.
                     $prevNonWhitespace = $phpcsFile->findPrevious(
                         \T_WHITESPACE,
                         ($lastNonEmpty - 1),
@@ -260,12 +261,9 @@ final class TrailingCommaSniff implements Sniff
                         true
                     );
 
-                    if ($tokens[$prevNonWhitespace]['line'] === $tokens[$lastNonEmpty]['line']) {
-                        // Remove stray whitespace between the last import and the comma.
-                        $start = ($prevNonWhitespace + 1);
-                    } elseif ($tokens[$nextNonWhitespace]['line'] > $tokens[$lastNonEmpty]['line']) {
-                        // The comma is on a line by itself. Make sure we're not leaving
-                        // a superfluous blank line behind.
+                    if ($tokens[$prevNonWhitespace]['line'] < $tokens[$lastNonEmpty]['line']
+                        && $tokens[$nextNonWhitespace]['line'] > $tokens[$lastNonEmpty]['line']
+                    ) {
                         $start = ($prevNonWhitespace + 1);
 
                         // A single-line comment token ("//" or "#") includes the new line,
