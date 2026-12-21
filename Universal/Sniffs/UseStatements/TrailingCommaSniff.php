@@ -164,12 +164,14 @@ final class TrailingCommaSniff implements Sniff
         $tokens      = $phpcsFile->getTokens();
         $groupOpener = $stackPtr;
 
-        // When the group use statement is not closed, the tokenizer will retokenize the next close curly
-        // anywhere in the file to T_CLOSE_USE_GROUP, so stop at the first token which cannot be part
-        // of the imports in a group use statement.
-        // This check can be reevaluated once the minimum supported PHPCS version contains the fixes for
-        // https://github.com/PHPCSStandards/PHP_CodeSniffer/issues/1597 and
-        // https://github.com/PHPCSStandards/PHP_CodeSniffer/issues/1541.
+        /*
+         * When the group use statement is not closed, the tokenizer will retokenize the next close curly
+         * anywhere in the file to T_CLOSE_USE_GROUP, so stop at the first token which cannot be part
+         * of the imports in a group use statement.
+         * This check can be reevaluated once the minimum supported PHPCS version contains the fixes for
+         * https://github.com/PHPCSStandards/PHP_CodeSniffer/issues/1597 and
+         * https://github.com/PHPCSStandards/PHP_CodeSniffer/issues/1541.
+         */
         $groupCloser = $phpcsFile->findNext($this->validGroupTokens, ($groupOpener + 1), null, true);
         if ($groupCloser === false || $tokens[$groupCloser]['code'] !== \T_CLOSE_USE_GROUP) {
             // Bow out: group use statement not closed or containing an invalid token (live coding or parse error).
