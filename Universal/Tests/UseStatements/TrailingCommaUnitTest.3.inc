@@ -3,7 +3,7 @@
 /*
  * This test file is run with php_version set to 70200.
  *
- * The tests in the TrailingCommaUnitTest.1.inc, TrailingCommaUnitTest.2.inc and TrailingCommaUnitTest.3.inc
+ * The tests in the TrailingCommaUnitTest.1.inc to TrailingCommaUnitTest.4.inc
  * files should be kept the same. Only the php_version setting, this comment and the expected results differ.
  */
 

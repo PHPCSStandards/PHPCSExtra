@@ -42,6 +42,10 @@ final class TrailingCommaUnitTest extends AbstractSniffTestCase
                 Helper::setConfigData('php_version', '70200', true, $config); // PHP 7.2.
                 break;
 
+            case 'TrailingCommaUnitTest.4.inc':
+                Helper::setConfigData('php_version', '80400', true, $config); // PHP 8.4.
+                break;
+
             default:
                 Helper::setConfigData('php_version', null, true, $config); // No PHP version set.
                 break;
@@ -60,6 +64,7 @@ final class TrailingCommaUnitTest extends AbstractSniffTestCase
         switch ($testFile) {
             case 'TrailingCommaUnitTest.1.inc':
             case 'TrailingCommaUnitTest.3.inc':
+            case 'TrailingCommaUnitTest.4.inc':
                 return [
                     30  => 1,
                     31  => 1,
