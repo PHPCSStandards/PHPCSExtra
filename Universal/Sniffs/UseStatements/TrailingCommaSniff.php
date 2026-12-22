@@ -22,8 +22,9 @@ use PHPCSUtils\BackCompat\Helper;
  * The default settings follow PER-CS 2.0.
  *
  * Note: trailing commas in group use statements are only supported since PHP 7.2.
- * When the `php_version` configuration option is set to a PHP version below 7.2,
- * a missing comma will not be flagged.
+ * When the `php_version` configuration option is set to a PHP version below 7.2 and
+ * either property is set to `enforce`, an error will be thrown once and the properties
+ * set to `enforce` will be treated as if they were set to `skip`.
  *
  * @link https://github.com/php-fig/per-coding-style/blob/2.0.0/spec.md#26-trailing-commas
  * @link https://wiki.php.net/rfc/list-syntax-trailing-commas
@@ -110,6 +111,17 @@ final class TrailingCommaSniff implements Sniff
     private $phpVersion;
 
     /**
+     * Whether the error about `enforce` being used with a `php_version` below 7.2 has been thrown.
+     *
+     * Used to make sure the error is only thrown once per run.
+     *
+     * @since 1.6.0
+     *
+     * @var bool
+     */
+    private $unsupportedEnforceReported = false;
+
+    /**
      * Registers the tokens that this sniff wants to listen for.
      *
      * @since 1.6.0
@@ -161,6 +173,30 @@ final class TrailingCommaSniff implements Sniff
             }
         }
 
+        $singleLine = $this->singleLine;
+        $multiLine  = $this->multiLine;
+
+        if ($this->phpVersion !== 0 && $this->phpVersion < 70200) {
+            $enforced = [];
+            if ($singleLine === 'enforce') {
+                $enforced[] = 'singleLine';
+                $singleLine = 'skip';
+            }
+            if ($multiLine === 'enforce') {
+                $enforced[] = 'multiLine';
+                $multiLine  = 'skip';
+            }
+
+            if (empty($enforced) === false && $this->unsupportedEnforceReported === false) {
+                $error = 'Trailing commas in group use statements are only supported since PHP 7.2,'
+                    . ' but php_version is set to %s and the following properties are set to "enforce": %s.';
+                $data  = [$this->phpVersion, \implode(', ', $enforced)];
+
+                // If the error is ignored, it will be thrown again for the next file.
+                $this->unsupportedEnforceReported = $phpcsFile->addError($error, 0, 'UnsupportedEnforce', $data);
+            }
+        }
+
         $tokens      = $phpcsFile->getTokens();
         $groupOpener = $stackPtr;
 
@@ -178,11 +214,11 @@ final class TrailingCommaSniff implements Sniff
             return;
         }
 
-        $action          = $this->singleLine;
+        $action          = $singleLine;
         $phrase          = 'single-line';
         $errorCodeSuffix = 'SingleLine';
         if ($tokens[$groupOpener]['line'] !== $tokens[$groupCloser]['line']) {
-            $action          = $this->multiLine;
+            $action          = $multiLine;
             $phrase          = 'multi-line';
             $errorCodeSuffix = 'MultiLine';
         }
@@ -216,11 +252,6 @@ final class TrailingCommaSniff implements Sniff
         switch ($action) {
             case 'enforce':
                 if ($isComma === true) {
-                    return;
-                }
-
-                if ($this->phpVersion !== 0 && $this->phpVersion < 70200) {
-                    // Trailing commas in group use statements are not supported in PHP < 7.2.
                     return;
                 }
 

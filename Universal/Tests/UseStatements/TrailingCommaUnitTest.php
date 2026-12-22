@@ -85,6 +85,7 @@ final class TrailingCommaUnitTest extends AbstractSniffTestCase
 
             case 'TrailingCommaUnitTest.2.inc':
                 return [
+                    1   => 1, // Config error: `enforce` with php_version < 7.2.
                     30  => 1,
                     31  => 1,
                     76  => 1,
