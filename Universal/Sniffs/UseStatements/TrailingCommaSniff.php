@@ -197,6 +197,10 @@ final class TrailingCommaSniff implements Sniff
             }
         }
 
+        if ($singleLine === 'skip' && $multiLine === 'skip') {
+            return;
+        }
+
         $tokens      = $phpcsFile->getTokens();
         $groupOpener = $stackPtr;
 
